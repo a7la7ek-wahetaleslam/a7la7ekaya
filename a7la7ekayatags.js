@@ -94,21 +94,10 @@ $(document).ready(function() {
 
 
 
-(function () {
-    var A7LA7EKAYA_CACHE_KEY = 'a7la7ekaya_honor_board_v2';
-    var A7LA7EKAYA_CACHE_TTL = 10 * 60 * 1000;
 
-    var A7LA7EKAYA_ICONS = {
-        sun: '<svg class="a7la7ekaya-svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5h-1v3h2V2h-1zm0 17h-1v3h2v-3h-1zM4.22 5.64l1.41-1.41L7.75 6.35 6.34 7.76 4.22 5.64zm12.02 12.02l1.41-1.41 2.12 2.12-1.41 1.41-2.12-2.12zM2 11v2h3v-2H2zm17 0v2h3v-2h-3zM6.34 16.24l1.41 1.41-2.12 2.12-1.41-1.41 2.12-2.12zm12.02-12.02l1.41 1.41-2.12 2.12-1.41-1.41 2.12-2.12z"/></svg>',
-        medal: '<svg class="a7la7ekaya-svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-4 12.74V22l4-2 4 2v-7.26A7 7 0 0 0 12 2zm0 10a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/></svg>',
-        star: '<svg class="a7la7ekaya-svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>',
-        crown: '<svg class="a7la7ekaya-svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm0 2h14v2H5v-2z"/></svg>',
-        flame: '<svg class="a7la7ekaya-svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2c.2 3.1-1.7 5.2-3.4 7-1.6 1.7-3.1 3.3-3.1 6a5 5 0 0 0 10 0c0-3.3-2.1-5.6-3.5-8.5-.4-.8-.1-2.5 0-4.5z"/></svg>',
-        chat: '<svg class="a7la7ekaya-svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>',
-        heart: '<svg class="a7la7ekaya-svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>',
-        point: '<svg class="a7la7ekaya-svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>',
-        topic: '<svg class="a7la7ekaya-svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13z"/></svg>'
-    };
+(function () {
+    var A7LA7EKAYA_CACHE_KEY = 'a7la7ekaya_honor_board_v1';
+    var A7LA7EKAYA_CACHE_TTL = 10 * 60 * 1000;
 
     // ================= نظام التكيف التلقائي مع ألوان أي منتدى =================
     function a7la7ekayaParseColor(str) {
@@ -619,7 +608,7 @@ $(document).ready(function() {
             .catch(function () { return null; });
     }
 
-    function a7la7ekayaRenderCard(cardId, iconKey, member, emptyMessage) {
+    function a7la7ekayaRenderCard(cardId, iconEmoji, member, emptyMessage) {
         var card = document.getElementById(cardId);
         if (!card) return;
         var body = card.querySelector('.a7la7ekaya-body');
@@ -646,20 +635,19 @@ $(document).ready(function() {
         var inter = member.interactions || {};
         var onlineBadge = inter.online ? '<span class="a7la7ekaya-online-dot" title="متصل الآن"></span>' : '';
         var rankHtml = inter.rank ? '<div class="a7la7ekaya-rank-title">' + a7la7ekayaEscapeHtml(inter.rank) + '</div>' : '';
-        var badgeSvg = A7LA7EKAYA_ICONS[iconKey] || A7LA7EKAYA_ICONS.star;
 
         var interItems = [];
         if (inter.totalPosts) {
-            interItems.push('<span class="a7la7ekaya-inter-item">' + A7LA7EKAYA_ICONS.chat + '<span>الكل:</span> <b>' + a7la7ekayaEscapeHtml(inter.totalPosts) + '</b></span>');
+            interItems.push('<span class="a7la7ekaya-inter-item">💬 الكل: <b>' + a7la7ekayaEscapeHtml(inter.totalPosts) + '</b></span>');
         }
         if (inter.reputation) {
-            interItems.push('<span class="a7la7ekaya-inter-item">' + A7LA7EKAYA_ICONS.heart + '<span>السمعة:</span> <b>' + a7la7ekayaEscapeHtml(inter.reputation) + '</b></span>');
+            interItems.push('<span class="a7la7ekaya-inter-item">❤️ السمعة: <b>' + a7la7ekayaEscapeHtml(inter.reputation) + '</b></span>');
         }
         if (inter.points) {
-            interItems.push('<span class="a7la7ekaya-inter-item">' + A7LA7EKAYA_ICONS.point + '<span>النقاط:</span> <b>' + a7la7ekayaEscapeHtml(inter.points) + '</b></span>');
+            interItems.push('<span class="a7la7ekaya-inter-item">⭐ النقاط: <b>' + a7la7ekayaEscapeHtml(inter.points) + '</b></span>');
         }
         if (inter.topics) {
-            interItems.push('<span class="a7la7ekaya-inter-item">' + A7LA7EKAYA_ICONS.topic + '<span>المواضيع:</span> <b>' + a7la7ekayaEscapeHtml(inter.topics) + '</b></span>');
+            interItems.push('<span class="a7la7ekaya-inter-item">📝 المواضيع: <b>' + a7la7ekayaEscapeHtml(inter.topics) + '</b></span>');
         }
         var interHtml = interItems.length
             ? '<div class="a7la7ekaya-interactions">' + interItems.join('') + '</div>'
@@ -668,14 +656,14 @@ $(document).ready(function() {
         body.innerHTML =
             '<div class="a7la7ekaya-avatar-wrap">' +
                 '<div class="a7la7ekaya-avatar-ring">' + avatarHtml + '</div>' +
-                '<div class="a7la7ekaya-crown">' + badgeSvg + '</div>' +
+                '<div class="a7la7ekaya-crown">' + iconEmoji + '</div>' +
                 onlineBadge +
             '</div>' +
             '<div class="a7la7ekaya-username">' +
                 '<a href="' + a7la7ekayaEscapeHtml(profileUrl) + '"' + colorStyle + '>' + a7la7ekayaEscapeHtml(member.name) + '</a>' +
             '</div>' +
             rankHtml +
-            (member.countText ? '<div class="a7la7ekaya-stats">' + A7LA7EKAYA_ICONS.flame + '<span>' + a7la7ekayaEscapeHtml(member.countText) + '</span></div>' : '') +
+            (member.countText ? '<div class="a7la7ekaya-stats">🔥 ' + a7la7ekayaEscapeHtml(member.countText) + '</div>' : '') +
             interHtml +
             '<a class="a7la7ekaya-profile-btn" href="' + a7la7ekayaEscapeHtml(profileUrl) + '">عرض الملف الشخصي</a>';
     }
@@ -686,10 +674,10 @@ $(document).ready(function() {
         if (!forceRefresh) {
             var cached = a7la7ekayaGetCache();
             if (cached) {
-                a7la7ekayaRenderCard('a7la7ekaya-card-day', 'sun', cached.day, 'لا يوجد مشاركون اليوم حتى الآن');
-                a7la7ekayaRenderCard('a7la7ekaya-card-week', 'medal', cached.week, 'لا يوجد نشاط مسجل هذا الأسبوع');
-                a7la7ekayaRenderCard('a7la7ekaya-card-month', 'star', cached.month, 'لا يوجد نشاط مسجل هذا الشهر');
-                a7la7ekayaRenderCard('a7la7ekaya-card-overall', 'crown', cached.overall, 'لا تتوفر بيانات متصدر المنتدى');
+                a7la7ekayaRenderCard('a7la7ekaya-card-day', '🥇', cached.day, 'لا يوجد مشاركون اليوم حتى الآن');
+                a7la7ekayaRenderCard('a7la7ekaya-card-week', '🏅', cached.week, 'لا يوجد نشاط مسجل هذا الأسبوع');
+                a7la7ekayaRenderCard('a7la7ekaya-card-month', '🌟', cached.month, 'لا يوجد نشاط مسجل هذا الشهر');
+                a7la7ekayaRenderCard('a7la7ekaya-card-overall', '👑', cached.overall, 'لا تتوفر بيانات متصدر المنتدى');
                 return;
             }
         }
@@ -759,10 +747,10 @@ $(document).ready(function() {
                         overall: finalOverall
                     };
                     a7la7ekayaSetCache(finalData);
-                    a7la7ekayaRenderCard('a7la7ekaya-card-day', 'sun', finalDay, 'لا يوجد مشاركون اليوم حتى الآن');
-                    a7la7ekayaRenderCard('a7la7ekaya-card-week', 'medal', weekMember, 'لا يوجد نشاط مسجل هذا الأسبوع');
-                    a7la7ekayaRenderCard('a7la7ekaya-card-month', 'star', monthMember, 'لا يوجد نشاط مسجل هذا الشهر');
-                    a7la7ekayaRenderCard('a7la7ekaya-card-overall', 'crown', finalOverall, 'لا تتوفر بيانات متصدر المنتدى');
+                    a7la7ekayaRenderCard('a7la7ekaya-card-day', '🥇', finalDay, 'لا يوجد مشاركون اليوم حتى الآن');
+                    a7la7ekayaRenderCard('a7la7ekaya-card-week', '🏅', weekMember, 'لا يوجد نشاط مسجل هذا الأسبوع');
+                    a7la7ekayaRenderCard('a7la7ekaya-card-month', '🌟', monthMember, 'لا يوجد نشاط مسجل هذا الشهر');
+                    a7la7ekayaRenderCard('a7la7ekaya-card-overall', '👑', finalOverall, 'لا تتوفر بيانات متصدر المنتدى');
                 });
             });
         });
